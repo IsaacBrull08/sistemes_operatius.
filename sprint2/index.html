@@ -86,6 +86,33 @@
          dolore eu fugiat nulla pariatur.</p>
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
     </article>
+
+    <article class="apartat" id="apartat2">
+      <h2>2. Recuperació de fitxers després d'un formateig</h2>
+
+      <h3>Captura 1 · Empremtes SHA-256 dels fitxers originals</h3>
+      <p>Abans de fer cap operació de formateig, he consultat el fitxer <code>originals.sha</code> amb <code>cat originals.sha</code> per comprovar les empremtes digitals dels arxius originals (<code>foto.jpg</code>, <code>apunts.pdf</code> i <code>notes.txt</code>) i poder verificar-ne la integritat més endavant.</p>
+      <img src="FORMATEIG/Cap1.png" alt="Captura 1: Sortida de cat originals.sha amb els hash dels fitxers originals">
+
+      <h3>Captura 2 · Comprovació del sistema de fitxers després del formateig ràpid</h3>
+      <p>Després de formatar la imatge del disc en <code>ext4</code> i muntar-la a <code>/mnt/prova</code>, he executat <code>ls -l /mnt/prova</code>. El contingut apareix buit (només hi ha el directori <code>lost+found</code>), ja que el formateig ràpid reinicia les estructures del sistema de fitxers però manté les dades intactes als blocs del disc.</p>
+      <img src="FORMATEIG/Cap2.png" alt="Captura 2: Contingut buit de /mnt/prova amb només lost+found">
+
+      <h3>Captura 3 · Cerca de dades residuals amb strings</h3>
+      <p>Per demostrar que la informació encara es troba físicament dins la imatge del disc tot i haver-la formatat, he utilitzat <code>strings -e S disc.img | grep pizza</code> i he pogut recuperar la cadena de text <code>M'agrada molt la pizza</code> que hi havia dins de <code>notes.txt</code>.</p>
+      <img src="FORMATEIG/Cap4.png" alt="Captura 3: Recuperació de la cadena de text amb strings i grep">
+
+      <h3>Captura 4 · Intents de recuperació després d'un formateig complet (amb zeros)</h3>
+      <p>Després de fer un esborrat segur omplint la imatge del disc amb zeros i executar <code>photorec</code>, he comprovat la carpeta resultant (<code>ls recup_zeros.1 | grep -v dovecot</code>) i només ha generat el fitxer d'informe <code>report.xml</code>. A més, en tornar a executar <code>strings -e S disc.img | grep pizza</code> no ha retornat cap resultat, confirmant que la sobreescriptura amb zeros elimina definitivament les dades i en fa impossible la recuperació.</p>
+      <img src="FORMATEIG/Cap5.png" alt="Captura 4: Comprovació amb ls i strings després de l'esborrat amb zeros">
+
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+    </article>
+
+
+
+
+    
   </section>
 </main>
 
