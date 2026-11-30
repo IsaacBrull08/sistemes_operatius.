@@ -133,8 +133,39 @@
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
     </article>
 
+  <article class="apartat" id="apartat4">
+      <h2>4. Còpies de seguretat i automatització de tasques</h2>
 
+      <h3>Captura 1 · Preparació de l'entorn i comprovació de les particions</h3>
+      <p>He executat l'script <code>./crea_sala.sh</code> per preparar l'escenari de la pràctica i he verificat amb <code>lsblk -f /dev/sdc</code> que s'han creat les dues particions en format <code>ext4</code>: <code>/dev/sdc1</code> amb l'etiqueta <code>copies</code> i <code>/dev/sdc2</code> amb l'etiqueta <code>caixa</code> muntada a <code>/mnt/caixa</code>[cite: 12].</p>
+      <img src="CÒPIES DE SEGURETAT I AUTOMATITZACIÓ DE TASQUES/Ex1.png" alt="Captura 1: Execució de crea_sala.sh i comprovació amb lsblk -f">
 
+      <h3>Captura 2 · Recuperació d'un directori amb cp -a (Clau 1)</h3>
+      <p>Després del primer desastre en què va desaparèixer la carpeta <code>expedients</code> de <code>~/sala</code>, l'he restaurada des de la còpia de seguretat conservant-ne tots els atributs i permisos mitjançant <code>cp -a /mnt/copies/sala_cp/expedients ~/sala/</code>[cite: 13]. Tot seguit, he llegit <code>clau1.txt</code> obtenint la primera paraula de la frase: <code>UNA</code>[cite: 13].</p>
+      <img src="CÒPIES DE SEGURETAT I AUTOMATITZACIÓ DE TASQUES/Ex2.png" alt="Captura 2: Restauració del directori expedients amb cp -a i lectura de clau1.txt">
+
+      <h3>Captura 3 · Sincronització incremental i gestió d'esborrats amb rsync (Clau 2)</h3>
+      <p>Primer he simulat una sincronització amb <code>rsync -av --delete --dry-run</code> per detectar el fitxer perdut <code>clau2.txt</code> i l'he recuperat cap a <code>~/sala/fotos/</code>, obtenint la paraula <code>CÒPIA</code>[cite: 14]. Després, he esborrat <code>cita.txt</code> i he executat <code>rsync -av --delete --backup --backup-dir=/mnt/copies/esborrats</code>, comprovant amb <code>ls -R</code> que els fitxers eliminats s'arxiven automàticament al directori de seguretat abans de suprimir-se del destí[cite: 14].</p>
+      <img src="CÒPIES DE SEGURETAT I AUTOMATITZACIÓ DE TASQUES/Ex3.png" alt="Captura 3: Sincronització amb rsync, recuperació de clau2.txt i còpia d'esborrats">
+
+      <h3>Captura 4 · Clonació i restauració a nivell de bloc amb dd (Clau 3)</h3>
+      <p>He verificat la integritat de la imatge de seguretat <code>caixa.img</code> comparant-ne el hash amb <code>sudo sha256sum /dev/sdc2 /mnt/copies/caixa.img</code>[cite: 15]. Després de simular un desastre que buidava <code>/mnt/caixa</code>, he desmuntat la partició, l'he clonada de nou amb <code>sudo dd if=/mnt/copies/caixa.img of=/dev/sdc2 bs=1M status=progress</code> i, en tornar-la a muntar, he recuperat <code>clau3.txt</code> amb la paraula <code>SENSE</code>[cite: 15].</p>
+      <img src="CÒPIES DE SEGURETAT I AUTOMATITZACIÓ DE TASQUES/Ex4.png" alt="Captura 4: Verificació SHA-256 i restauració de la partició amb dd">
+
+      <h3>Captura 5 · Còpia de seguretat gràfica amb Déjà Dup / Respaldos (Clau 4)</h3>
+      <p>He utilitzat l'eina gràfica <strong>Respaldos</strong> (Déjà Dup) d'Ubuntu per crear i restaurar còpies de seguretat de manera intuïtiva[cite: 16]. Un cop restaurat el punt de recuperació desitjat, he consultat <code>~/sala/notes/clau4.txt</code> al terminal i he obtingut la paraula <code>PROVAR</code>[cite: 16].</p>
+      <img src="CÒPIES DE SEGURETAT I AUTOMATITZACIÓ DE TASQUES/Ex5.png" alt="Captura 5: Finestra de Respaldos i recuperació de clau4.txt">
+
+      <h3>Captura 6 · Automatització de còpies nocturnes amb cron (Clau 5)</h3>
+      <p>He revisat el registre <code>~/copies.log</code> per comprovar l'execució de les còpies i obtenir la cinquena paraula: <code>NO</code>[cite: 17]. A continuació, he configurat una tasca programada amb <code>crontab -e</code> i he verificat amb <code>crontab -l</code> que l'script <code>/home/isaac/escape/copia_nit.sh</code> s'executarà automàticament cada dia a les 02:00 de la matinada (<code>0 2 * * *</code>)[cite: 17].</p>
+      <img src="CÒPIES DE SEGURETAT I AUTOMATITZACIÓ DE TASQUES/Ex6.png" alt="Captura 6: Registre de copies.log i programació de la tasca al crontab">
+
+      <h3>Captura 7 · Tasques periòdiques amb anacron i frase final (Clau 6)</h3>
+      <p>He consultat el fitxer de registre <code>/var/log/informe-sala.log</code> generat per la tasca diària del sistema, on apareix l'última paraula: <code>SERVEIX</code>, i he comprovat la data d'última execució a <code>/var/spool/anacron/cron.daily</code> (<code>20261130</code>)[cite: 18]. Unint totes sis claus, he format i mostrat per pantalla el missatge final: <code>"UNA CÒPIA SENSE PROVAR NO SERVEIX"</code>[cite: 18].</p>
+      <img src="CÒPIES DE SEGURETAT I AUTOMATITZACIÓ DE TASQUES/Ex7_2.png" alt="Captura 7: Registre d'anacron i missatge final completat">
+
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+    </article>
     
   </section>
 </main>
