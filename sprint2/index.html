@@ -103,31 +103,31 @@
       <h2>3. Particions i sistemes de fitxers</h2>
 
       <h3>Captura 1 · Inspecció inicial del disc /dev/sdb</h3>
-      <p>He consultat les característiques del nou disc <code>/dev/sdb</code> amb <code>lsblk -o NAME,SIZE,LOG-SEC,PHY-SEC /dev/sdb</code>, comprovant que té una capacitat d'1 GiB i sectors lògics i físics de 512 bytes[cite: 5].</p>
-      <img src="PARTICIONS/Cap1_2.png" alt="Captura 1: Sortida de lsblk mostrant la mida i els sectors de /dev/sdb">
+      <p>He consultat les característiques del nou disc <code>/dev/sdb</code> amb <code>lsblk -o NAME,SIZE,LOG-SEC,PHY-SEC /dev/sdb</code>, comprovant que té una capacitat d'1 GiB i sectors lògics i físics de 512 bytes.</p>
+      <img src="PARTICIONS/Cap1.png" alt="Captura 1: Sortida de lsblk mostrant la mida i els sectors de /dev/sdb">
 
       <h3>Captura 2 · Creació de la taula de particions amb fdisk</h3>
-      <p>Mitjançant <code>sudo fdisk -l /dev/sdb</code> he verificat l'esquema de particions MBR (<code>dos</code>) amb dues particions: <code>/dev/sdb1</code> de 500 MiB de tipus Linux (ID 83) i <code>/dev/sdb2</code> de 523 MiB de tipus HPFS/NTFS/exFAT (ID 7)[cite: 7].</p>
+      <p>Mitjançant <code>sudo fdisk -l /dev/sdb</code> he verificat l'esquema de particions MBR (<code>dos</code>) amb dues particions: <code>/dev/sdb1</code> de 500 MiB de tipus Linux (ID 83) i <code>/dev/sdb2</code> de 523 MiB de tipus HPFS/NTFS/exFAT (ID 7).</p>
       <img src="PARTICIONS/Cap3.png" alt="Captura 2: Taula de particions de /dev/sdb amb fdisk -l">
 
       <h3>Captura 3 · Comprovació de la mida de bloc a ext4</h3>
-      <p>Després de formatar <code>/dev/sdb1</code> en <code>ext4</code> i muntar-la a <code>/var/particio1</code>, he comprovat la mida de bloc del sistema de fitxers amb <code>sudo tune2fs -l /dev/sdb1 | grep "Block size"</code>, confirmant que és de 2048 bytes[cite: 6].</p>
-      <img src="PARTICIONS/Cap2_2.png" alt="Captura 3: Mida de bloc de 2048 bytes a /dev/sdb1 amb tune2fs">
+      <p>Després de formatar <code>/dev/sdb1</code> en <code>ext4</code> i muntar-la a <code>/var/particio1</code>, he comprovat la mida de bloc del sistema de fitxers amb <code>sudo tune2fs -l /dev/sdb1 | grep "Block size"</code>, confirmant que és de 2048 bytes.</p>
+      <img src="PARTICIONS/Cap2.png" alt="Captura 3: Mida de bloc de 2048 bytes a /dev/sdb1 amb tune2fs">
 
       <h3>Captura 4 · Formatatge de /dev/sdb2 en NTFS i comprovació d'UUID</h3>
-      <p>He formatat la segona partició en NTFS assignant-li l'etiqueta <code>radiologia</code> i una mida de clúster de 65536 bytes amb <code>sudo mkfs.ntfs -f -c 65536 -L radiologia /dev/sdb2</code>[cite: 8]. Tot seguit, he executat <code>lsblk -f /dev/sdb</code> per verificar els sistemes de fitxers, les etiquetes i els seus identificadors UUID[cite: 8].</p>
-      <img src="PARTICIONS/Cap4_2.png" alt="Captura 4: Formatatge NTFS de /dev/sdb2 i llistat de sistemes de fitxers amb lsblk -f">
+      <p>He formatat la segona partició en NTFS assignant-li l'etiqueta <code>radiologia</code> i una mida de clúster de 65536 bytes amb <code>sudo mkfs.ntfs -f -c 65536 -L radiologia /dev/sdb2</code>. Tot seguit, he executat <code>lsblk -f /dev/sdb</code> per verificar els sistemes de fitxers, les etiquetes i els seus identificadors UUID.</p>
+      <img src="PARTICIONS/Cap4.png" alt="Captura 4: Formatatge NTFS de /dev/sdb2 i llistat de sistemes de fitxers amb lsblk -f">
 
       <h3>Captura 5 · Muntatge i verificació de /var/particio2</h3>
-      <p>Un cop muntada la partició NTFS a <code>/var/particio2</code>, he executat <code>df -hT /var/particio2</code> per comprovar l'espai disponible i confirmar que es munta mitjançant el controlador <code>fuseblk</code>[cite: 9].</p>
-      <img src="PARTICIONS/Cap5_2.png" alt="Captura 5: Estat de muntatge de /var/particio2 amb df -hT">
+      <p>Un cop muntada la partició NTFS a <code>/var/particio2</code>, he executat <code>df -hT /var/particio2</code> per comprovar l'espai disponible i confirmar que es munta mitjançant el controlador <code>fuseblk</code>.</p>
+      <img src="PARTICIONS/Cap5.png" alt="Captura 5: Estat de muntatge de /var/particio2 amb df -hT">
 
       <h3>Captura 6 · Configuració del muntatge persistent a /etc/fstab</h3>
-      <p>He verificat la sintaxi i el funcionament del fitxer <code>/etc/fstab</code> amb <code>sudo findmnt --verify</code> i <code>grep particio /etc/fstab</code>, detectant un error d'UUID no coincident a <code>/var/particio2</code> que impedia el muntatge automàtic en arrencar[cite: 10].</p>
+      <p>He verificat la sintaxi i el funcionament del fitxer <code>/etc/fstab</code> amb <code>sudo findmnt --verify</code> i <code>grep particio /etc/fstab</code>, detectant un error d'UUID no coincident a <code>/var/particio2</code> que impedia el muntatge automàtic en arrencar.</p>
       <img src="PARTICIONS/Cap6.png" alt="Captura 6: Verificació de /etc/fstab amb findmnt --verify">
 
       <h3>Captura 7 · Comparativa de permisos, propietaris i ocupació en disc (ext4 vs NTFS)</h3>
-      <p>Després de corregir l'UUID perquè <code>/var/particio2</code> munti correctament, he copiat el fitxer <code>informe.txt</code> (de 3000 bytes) a ambdues particions[cite: 11]. Amb <code>ls -l</code> s'observa que <code>ext4</code> conserva els permisos nadius de Linux (<code>-rw-r--r--</code> i propietari <code>root</code>), mentre que <code>NTFS</code> aplica els permisos i propietari definits al muntatge (<code>-rwxrwxrwx</code> i propietari <code>isaac</code>)[cite: 11]. Finalment, amb <code>du -h</code> es veu l'impacte de la mida de bloc: ocupa 4,0 KiB a <code>ext4</code> (2 blocs de 2048 B) enfront dels 64 KiB a <code>NTFS</code> (1 clúster de 65536 B)[cite: 11].</p>
+      <p>Després de corregir l'UUID perquè <code>/var/particio2</code> munti correctament, he copiat el fitxer <code>informe.txt</code> (de 3000 bytes) a ambdues particions. Amb <code>ls -l</code> s'observa que <code>ext4</code> conserva els permisos nadius de Linux (<code>-rw-r--r--</code> i propietari <code>root</code>), mentre que <code>NTFS</code> aplica els permisos i propietari definits al muntatge (<code>-rwxrwxrwx</code> i propietari <code>isaac</code>). Finalment, amb <code>du -h</code> es veu l'impacte de la mida de bloc: ocupa 4,0 KiB a <code>ext4</code> (2 blocs de 2048 B) enfront dels 64 KiB a <code>NTFS</code> (1 clúster de 65536 B).</p>
       <img src="PARTICIONS/Ex7.png" alt="Captura 7: Comparativa de permisos i mida real en disc amb ls -l i du -h">
 
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
